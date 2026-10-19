@@ -8,13 +8,6 @@ Ask UserController to identify the user by their device ID | UserController
 Display all options based on the user’s role | CampsiteSearchActivity, OwnerCampsiteActivity, AdminActivity
 Allow the user to open the QR scanner and navigate to their notifications and profile | QRActivity, NotificationActivity, ProfileActivity
 
-</div><br /></b>
-
-
-</div><br /></b>
-
-
-
 # **Campsites**
 ### **SearchActivity**
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-73a98211-7fff-b315-6ae7-e49f27698d29"><div dir="ltr" style="margin-left:0pt;" align="left">
@@ -26,32 +19,21 @@ Display a list of Campsites based on the filters selected | CampsiteController
 Allow entrants to select to optimum campsite |  
 Display campsites summaries including name, location, maximum occupancy, and rating |  
 
-
-
-### **detailActivity**
-
-| Responsibilities | Collaborators |
-|---|---|
-| Display full details of the campsite including description, price, rules, and amenities | Campsite, CampsiteController |
-| Display campsite location on map | Location |
-| Display the campsite images and ratings | Image, Rating |
-| Display the available dates for the campsite | Availability |
-| Allow entrant to give rating on the campsite | Rating |
-| Allow entrant to join the lottery for an active campsite | LotteryController |
+# **Campsites**
 
 ### **qrActivity**
 
 | Responsibilities | Collaborators |
 |---|---|
-| Allow entrants to scan a campsite QR code | QRCode |
-| Get campsite information from the scanned QR code | campsiteController |
+| Allows entrants to scan the QR code | QRCode |
+| Gets Campsite information from the scanned QR code | campsiteController |
 | Open the campsite details after scanning the QR code | detailActivity |
 
 ### **ownerListActivity**
 
 | Responsibilities | Collaborators |
 |---|---|
-| Display all the campsites registered by the owner | campsiteController |
+| Displays all the campsites that are registered by the owner | campsiteController |
 | Allow owners to select a campsite to view its information | detailActivity |
 | Allow owners to register a new campsite | campsiteEditActivity |
 
@@ -59,88 +41,227 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 
 | Responsibilities | Collaborators |
 |---|---|
-| Allow owners to edit campsite information such as name, description, maximum occupancy, price, tags, and amenities | Campsite |
+| Allow owners to edit campsite information such as name, description, maximum occupany, price, tags, and amenities | Campsite |
 | Allow owners to register a new campsite | campsiteController |
-| Allow owners to set and update campsite availability | Availability |
+| Allow owners to set availability of a campsite and update it | Availability |
 | Allow owners to set the campsite location | Location |
 | Allow owners to upload campsite images | Image |
-| Allow owners to save campsite information | campsiteController |
-| Display the generated QR code for the owner's campsite | QRCode, campsiteController |
+| Display the generated QR code for the owners campsite | QRCode |
+| Allow owners to save campsite information | |
 
 ### **campsiteController**
 
 | Responsibilities | Collaborators |
 |---|---|
-| Get campsite information from Firebase | campsiteDB |
-| Add new campsites to Firebase | campsiteDB |
-| Update campsite information in Firebase | campsiteDB |
-| Get a list of campsites based on search filters | campsiteDB |
-| Get the campsites registered by a specific owner | User, campsiteDB |
+| Get campsite information from firebase | campsiteDB |
+| Get the campsites registered by a specific owner | User |
 | Generate a unique QR code for each campsite | QRCode |
-| Get the available dates for a campsite | Availability, campsiteDB |
-| Retrieve campsite ratings | Rating, campsiteDB |
-| Retrieve campsite information using a scanned QR code | QRCode, campsiteDB |
+| Gets the available dates for the campsite | Availability |
+| Retrieve campsite ratings | Rating |
+| Add new campsite to Firebase | |
+| Update campsite information in Firebase | |
+| Get a list of campsites based on search filters | |
+| Retrieve campsite information from the generated QR code | |
 
 ### **campsiteDB**
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store campsite information in Firebase | Campsite |
-| Retrieve campsite information from Firebase | campsiteController |
-| Update campsite information in Firebase | campsiteController |
-| Remove campsite information from Firebase when requested by an admin | adminController |
-| Store and retrieve campsite ratings | Rating |
-| Store and retrieve campsite availability | Availability |
+| Store,gets, and updates information in Firebase | Campsite |
+| Remove campsite information from Firebase when requested by an Admin | adminController |
+| Store and retrieve campsite ratings, and availability | Rating, Availability |
+| | campsiteController |
 
 ### **Campsite**
 
 | Responsibilities | Collaborators |
 |---|---|
-| Keep the campsite's name, description, price, tags, maximum occupancy, and amenities | |
-| Keep the campsite's geographical location | Location |
-| Keep the campsite's available dates | Availability |
-| Keep the campsite's ratings | Rating |
-| Keep the campsite's images | Image |
-| Keep the campsite's QR code | QRCode |
-| Keep the campsite's rules and cancellation policy | |
-| Keep the campsite owner's information | User |
+| Keeps the campsite’s geographical location | Location |
+| Keeps the campsite’s available dates | Availability |
+| Keeps the campsite’s ratings and images | Rating, Image |
+| Keeps the campsite’s QR code, rules, and cancellation policy | QRCode |
+| Keeps the campsite owner information | User |
+| Keeps the campsite’s name, description, price, tags, maximum occupancy, and amenities | |
 
 ### **Availability**
 
 | Responsibilities | Collaborators |
 |---|---|
-| Keep the available dates of a campsite | Campsite |
-| Check if a campsite is available for selected dates | Reservation |
-| Keep the dates that have already been booked | Reservation |
+| Keeps the available dates of the campsite | Campsite |
+| Check if a campsite is available at selected dates | reservationController |
+| Keeps the campsite dates that have already been booked | Reservation |
 
 ### **Rating**
 
 | Responsibilities | Collaborators |
 |---|---|
 | Keep the rating given to a campsite by an entrant | User |
-| Keep the rating value | |
 | Keep the campsite associated with the rating | Campsite |
+| Keep the rating value | |
 
 ### **QRCode**
 
 | Responsibilities | Collaborators |
 |---|---|
 | Keep the unique QR code associated with a campsite | Campsite |
-| Keep the campsite reference associated with the QR code | Campsite |
-| Provide the campsite reference when the QR code is scanned | qrActivity |
+| Provide campsite reference when scanned with the QR code | qrActivity |
+| Keeps the campsite reference associated with the QR code | |
 
 ### **Location**
 
 | Responsibilities | Collaborators |
 |---|---|
-| Keep the geographical coordinates of a campsite | Campsite |
+| Keeps the location coordinates of a campsite | Campsite |
 | Provide the campsite location to be displayed on a map | detailActivity |
 
 ### **Image**
 
 | Responsibilities | Collaborators |
 |---|---|
-| Keep the information of images uploaded by campsite owners | Campsite |
-| Keep the information of profile images uploaded by users | User |
-| Keep the image's storage reference | |
-| Keep the user associated with the image | User |
+| Keeps the information of images uploaded by campsite owners | Campsite |
+| Keeps the information of profile images uploaded by profile owners | User |
+| Keep the image’s storage firm | |
+| Keeps the user associated with the image | |
+
+# **Notifications/Messages**
+
+### **notificationActivity**
+
+| Responsibilities | Collaborators |
+|---|---|
+| Display notification that are send to the user | notificationController |
+| Display notification about winning or losing the lottery | Notification |
+| Display the notification of reservation whether they are cancelled or approved | |
+| Allow campsite owners to view the notification they sent to the user | |
+| Allow user to view their notifications details | |
+
+### **notificationController**
+
+| Responsibilities | Collaborators |
+|---|---|
+| Create notification when entrants win or lose the lottery | lotteryController |
+| Send reservation confirmation notification to the entrants | reservationController |
+| Allow owners of the campsite to send notification to the entrants on their lottery waiting list | waitingListEntry |
+| Check whether the user opted out of notification | User |
+| Retrieve the notifications sent and received by the user | notificationDB |
+| Send the cancellation notification to the entrants | |
+| Retrieve the log of notification for administrators | |
+
+### **notificationDB**
+
+| Responsibilities | Collaborators |
+|---|---|
+| Store and Retrieve notification from the Firebase | Notification |
+| Keep notifications history for administrators to review | adminController |
+| Store notification sent by the campsite owners | notificationController |
+
+
+### **Notification**
+
+| Responsibilities | Collaborators |
+|---|---|
+| Keep the notification message and the user receiving the message | User |
+| Keep the notification status and the lottery or reservation associated with the notification | Lottery, Reservation |
+| Keep the date and time the notification was sent | |
+| Keep the user sending notification, if plausible | |
+
+### **messageActivity**
+
+| Responsibilities | Collaborators |
+|---|---|
+| Allow campsite owners to send messages to the entrants about their campsite reservation | messageController |
+| Display messages about the campsite reservation | Message |
+| Allow user to view their recieved messages | |
+
+### **messageController**
+
+| Responsibilities | Collaborators |
+|---|---|
+| Send messages from campsite owners to entrants | messageDB |
+| Checks that the message is associated with the reservation | Reservation |
+| Retrieve messages from firebase and message history for administrators: | |
+
+### **messageDB**
+
+| Responsibilities | Collaborators |
+|---|---|
+| Store and retrieve messages from Firebase | Message |
+| Retrieve message logs for administrators | adminController |
+| Store the message history between campsite owners and entrants | messageController |
+
+### **Message**
+
+| Responsibilities | Collaborators |
+|---|---|
+| Keeps the message content and the information of the campsite owner who is sending the message | User |
+| Keep the date and time the message was sent and the reservation that is associated with the message | Reservation |
+| Keeps the information of the entrants receiving the message | |
+
+# **Lottery**
+
+### **lotteryEditActivity**
+
+| Responsibilities | Collaborators |
+|---|---|
+| Allow campsite owners to create a lottery for one or more campsites | lotteryController |
+| Allow owners to set the registration period | Lottery |
+| Allow owners to set the booking period for selected winners | |
+| Allow owners to choose of lottery winners | |
+| Allow owners to update their lottery information | |
+| Allow owners to set an optional capacity for the waiting list | |
+
+### **lotteryMonitorActivity**
+
+| Responsibilities | Collaborators |
+|---|---|
+| Allow owners to monitor the progress of their lottery | lotteryController |
+| Display the selected winners of the lottery | Lottery |
+| Display the entrant who joined the lottery waiting list | waitingListEntry |
+| Display the reservation made by lottery winners | reservationController |
+| Display the lotteries created by the campsite owner | |
+| Display the number of entrants participating in the lottery | |
+
+### **lotteryController**
+
+| Responsibilities | Collaborators |
+|---|---|
+| Create new lotteries for one or multiple campsites | lotteryDB |
+| Check if the lottery registration period is still active | Lottery |
+| Add entrants to a lottery waiting list | waitingListEntry |
+| Send notifications to entrants who won or lost the lottery | notificationController |
+| Update lottery information Firebase | |
+| Remove entrants from a lottery waiting list | |
+| Check if the waiting list has reached its maximum capacity | |
+| Automatically selects the winners of the lottery after the registration period is over | |
+| Update lottery results in Firebase | |
+| Retrieve lottery information and results | |
+
+### **lotteryDB**
+
+| Responsibilities | Collaborators |
+|---|---|
+| Retrieve information of lottery from FIrebase | Lottery |
+| Update lottery information from Firebase | lotteryContollers |
+| Store lottery participants entrants in waiting llst | waitingListEntry |
+| Store lottery information in Firebase | |
+| Remove entrants from a lottery waiting list | |
+| Retrieve and store lottery results | |
+
+### **Lottery**
+
+| Responsibilities | Collaborators |
+|---|---|
+| Keep the information of campsite or campsites included in the lottery | Campsite |
+| Keep the lottery status and the list of entrants participating in the lottery | waitingListEntry |
+| Keeps the lottery registration start and end times | |
+| Keep the number of winners to be selected and the optional waiting list capacity | |
+| Helps keeping the selected winners and lottery results | |
+| Keep the booking period for selected winners | |
+
+### **waitingListEntry**
+
+| Responsibilities | Collaborators |
+|---|---|
+| Helps keeping the information of the entrant who joined the waiting list | User |
+| Keeps the lottery the entrants joined and the date the entrants joined the waiting list | Lottery |
+| Keeps the entrants lottery results and the status of the entrants reservation opportunity | Reservation |
