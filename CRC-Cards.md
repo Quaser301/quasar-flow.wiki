@@ -16,3 +16,4 @@ Allow the user to open the QR scanner and navigate to their notifications and pr
 
 
 # **Campsites**
+### **searchActivity**
