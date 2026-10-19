@@ -30,3 +30,17 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 </body>
 </html>sites**
 
+### **detailActivity**
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-73a98211-7fff-b315-6ae7-e49f27698d29"><div dir="ltr" style="margin-left:0pt;" align="left">
+Responsibilities | Collaborators
+-- | --
+Display full details of the campsite including description, price, rules, and amenities | Campsite, campsiteController
+Display campsite location on map | Location
+Display the campsite images, and ratings | Image
+Display the available dates for the campsite | Availability
+Allow entrant to give rating on the campsite | Rating
+Allow entrant to join the lottery for an active campsite | lotteryController
+
+</div></b><!--EndFragment-->
+</body>
+</html>sites**
