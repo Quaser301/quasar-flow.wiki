@@ -106,6 +106,19 @@ Display a list of Campsites based on the filters selected | CampsiteController
 Allow entrants to select to optimum campsite |  
 Display campsites summaries including name, location, maximum occupancy, and rating |  
 
+### **DetailActivity**
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-1b3306e2-7fff-cc95-d7f6-3c034146c256"><div dir="ltr" style="margin-left:0pt;" align="left">
+Responsibilities | Collaborators
+-- | --
+Display full details of the campsite including description, price, rules, and amenities | Campsite, campsiteController
+Display campsite location on map | Location
+Display the campsite images, and ratings | Image
+Display the available dates for the campsite | Availability
+Allow entrant to give rating on the campsite | Rating
+Allow entrant to join the lottery for an active campsite | lotteryController
+
+</div></b>
+
 ### **QRActivity**
 
 | Responsibilities | Collaborators |
