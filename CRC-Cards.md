@@ -314,6 +314,73 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 | Keeps the lottery the entrants joined and the date the entrants joined the waiting list | Lottery |
 | Keeps the entrants lottery results and the status of the entrants reservation opportunity | Reservation |
 
+# **Reservations**
+
+### **BookingActivity**
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-66da277f-7fff-76d4-96e8-6faf1633187d"><div dir="ltr" style="margin-left:0pt;" align="left">
+Responsibilities | Collaborators
+-- | --
+Display the campsite in the lottery the entrant won | LotteryController
+Display the dates still available for each campsite | ReservationController
+Allow winner to enter number of guests | Reservation
+Require entrant to confirm they read the campsite rules and policies before confirming | PolicyActivity
+Allow winner to choose which campsite to reserve and which dates |  
+Allow winner to reserve a reservation and send the request to ReservationController |  
+Allow winner to decline a reservation and inform LotteryController |  
+
+</div></b>
+
+### **UserReservationActivity**
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-0fd4b093-7fff-d2ec-c478-61edbdf1ac09"><div dir="ltr" style="margin-left:0pt;" align="left">
+Responsibilities | Collaborators
+-- | --
+Display the entrant’s active and past reservations | ReservationController
+Display the entrant’s cancelled or rejected reservations and their refund status | Reservation
+Allow the cancelling of an active reservation |  
+Offer a downloadable CSV of a confirmation or cancellation |  
+
+</div></b>
+
+### **OwnerReservationActivity**
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-4384718f-7fff-3189-1c8c-d04f216865f1"><div dir="ltr" style="margin-left:0pt;" align="left">
+Responsibilities | Collaborators
+-- | --
+Display the active, past and cancelled reservations for the owner’s campsites | ReservationController
+Allow the owner to reject a reservation | Reservation
+Allow the owner to send a message to the entrant reserving their campsite | MessageActivity
+
+</div></b>
+
+### **ReservationController**
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-320153ab-7fff-9bfa-477d-f0f4ced6f5c9"><div dir="ltr" style="margin-left:0pt;" align="left">
+Responsibilities | Collaborators
+-- | --
+Check that the entrant won the lottery and the booking period is open | LotteryController
+Provide the available dates they can reserve the campsite for | Availability
+Make sure rules and policies were confirmed before reserving | Reservation
+Save the reservation and mark the dates as reserved | DataBase
+Ask NotificationController to send confirmations, cancellations and rejections | NotificationController
+Double-check the dates at booking time, then create the reservation |  
+If an entrant cancels a reservation, set it to cancelled, free the dates and record the refund |  
+If the owner rejects a reservation, set it to rejected, free the dates and record the refund |  
+List all active, past and cancelled reservations for an entrant or an owner |  
+Create the CSV file for a confirmation or cancellation |  
+
+</div></b>
+
+### **Reservation**
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-0c2baf17-7fff-0959-aae3-d32d4be60ad7"><div dir="ltr" style="margin-left:0pt;" align="left">
+Responsibilities | Collaborators
+-- | --
+Store entrant ID, campsite ID, dates, number of guests and price | User
+Store reservation status | Availability
+Store refund information for cancelled/rejected reservations | Campsite
+Store whether the entrant confirmed the campsite rules and policies |  
+Convert to CSV test |  
+
+</div></b>
+
+
 # **DataBase**
 
 ### **DataBase**
