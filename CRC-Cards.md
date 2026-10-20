@@ -388,8 +388,8 @@ Responsibilities | Collaborators
 Store entrant ID, campsite ID, dates, number of guests and price | User
 Store reservation status | Availability
 Store refund information for cancelled/rejected reservations | Campsite
-Store whether the entrant confirmed the campsite rules and policies |  
-Convert to CSV test |  
+Store booking details required for confirmation/cancellation | ReservationController 
+Store whether the entrant confirmed the campsite rules and policies | 
 
 </div></b>
 
@@ -402,7 +402,7 @@ Responsibilities | Collaborators
 -- | --
 Create, read, update, delete and find users | User, UserController, AdminController
 Create, read, update and delete campsites, availability and ratings | Campsite, Availability, Rating, CampsiteController
-Create, read, update and delete lotteries; add, update and remove waiting list entries; and store results | Lottery, WaitingListEntry, LotteryController
+Create and update lotteries; add, update and remove waiting list entries; and store lottery results | Lottery, WaitingListEntry, LotteryController
 Create, read and update reservations | Reservation, ReservationController
 Store and read notifications and messages | Notification, Message, NotificationController, MessageController
 Connect to Firebase Firestore | Firebase
