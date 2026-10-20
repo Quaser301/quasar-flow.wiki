@@ -20,7 +20,7 @@ Allow user to navigate to their profile | ProfileActivity
 Responsibilites | Collaborators
 -- | --
 Display the user's name, email, phone number and profile image gotten from UserController | UserController, User
-Allow the editing of these values and uploading/changing a profile image | ImageActivity
+Allow the editing of these values and uploading/changing a profile image | Image
 Display a button to open the app policy and guidelines | PolicyActivity
 Validate edits and send confirmed changes to UserController |  
 Allow the user to opt in or out of notifications and send the response to UserController |  
@@ -127,7 +127,7 @@ Allow entrant to join the lottery for an active campsite | LotteryController
 | Gets Campsite information from the scanned QR code | CampsiteController |
 | Open the campsite details after scanning the QR code | DetailActivity |
 
-### **OwnerListActivity**
+### **CampsiteOwnerActivity**
 
 | Responsibilities | Collaborators |
 |---|---|
