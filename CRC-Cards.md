@@ -1,15 +1,102 @@
 # **User/Profile**
 
 ### **UserActivity**
-<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-73a98211-7fff-b315-6ae7-e49f27698d29"><div dir="ltr" style="margin-left:0pt;" align="left">
-Responsibilites | Collaborator
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-1c1bfabf-7fff-c9b5-fa83-7d12e74f4416"><div dir="ltr" style="margin-left:0pt;" align="left">
+Responsibilites | Collaborators
 -- | --
 Ask UserController to identify the user by their device ID | UserController
-Display all options based on the user’s role | CampsiteSearchActivity, OwnerCampsiteActivity, AdminActivity
-Allow the user to open the QR scanner and navigate to their notifications and profile | QRActivity, NotificationActivity, ProfileActivity
+If the device has no profile, send the user to the profile screen to create one | ProfileActivity
+Display entrant-specific options when user has the entrant role | CampsiteSearchActivity, UserReservationActivity
+Display campsite owner-specific options when user has the owner role | CampsiteOwnerActivity, OwnerReservationActivity
+Display the administrator-specific options when user has the admin role | AdminActivity
+Allow user to open the QR scanner | QRActivity
+Allow user to navigate to their notifications | NotificationActivity
+Allow user to navigate to their profile | ProfileActivity
+
+</div></b>
+
+### **ProfileActivity**
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-d5803596-7fff-a6bb-48d2-4cbbc070e472"><div dir="ltr" style="margin-left:0pt;" align="left">
+Responsibilites | Collaborators
+-- | --
+Display the user's name, email, phone number and profile image gotten from UserController | UserController, User
+Allow the editing of these values and uploading/changing a profile image | ImageActivity
+Display a button to open the app policy and guidelines | PolicyActivity
+Validate edits and send confirmed changes to UserController |  
+Allow the user to opt in or out of notifications and send the response to UserController |  
+Allow the user to delete their profile |  
+
+</div></b>
+
+### **PolicyActivity**
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-bddde01a-7fff-d0b5-abbc-e991fc26a739"><div dir="ltr" style="margin-left:0pt;" align="left">
+Responsibilites | Collaborators
+-- | --
+Display the app policy and guidelines when opened from the profile screen | ProfileActivity
+Display the campsite’s rules and cancellation policy | Campsite
+Let the entrant confirm they have read the campsite rules and policies, and send that confirmation to the booking screen | BookingActivity
+
+</div></b>
+
+### **UserController**
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-f6b3c990-7fff-07c1-1b6f-65c94035c38f"><div dir="ltr" style="margin-left:0pt;" align="left">
+Responsibilites | Collaborators
+-- | --
+Identify the current user by looking up their device ID | DataBase
+Create a new user profile the first time a device opens the app | User
+Delete a profile including its profile image and waiting list entries | Image, LotteryController
+Provide the list of all users to AdminController for browsing | AdminController
+Validate profile changes and save the confirmed changes |  
+Save the user’s notification preference |  
+Check whether a user has a role and allow users to hold several roles |  
+
+</div></b>
+
+### **User**
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-b2a7f8a7-7fff-07ab-1546-3686a8d9182b"><div dir="ltr" style="margin-left:0pt;" align="left">
+Responsibilites | Collaborators
+-- | --
+Store the profile image reference | Image
+Store whether notifications are turned on | NotificationController
+Store the device ID that identifies the user |  
+Store name, email and phone number |  
+Store the set of roles (entrant, owner, admin) |  
+
+</div></b>
+
+# **Admin** 
+
+### **AdminActivity**
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-a9b3faf6-7fff-f9a6-8f1c-6f339747765a"><div dir="ltr" style="margin-left:0pt;" align="left">
+Responsibilites | Collaborators
+-- | --
+Open only for users with the admin role, confirmed by AdminController | AdminController
+Display lists of campsites, profiles and uploaded images to browse | Campsite, User, Image
+Display the log of all notifications | Notification
+Display the log of all messages between owners and entrants | Message
+Allow admin to remove a registered campsite |  
+Allow admin to remove a profile or a campsite owner that violates app policy |  
+Allow admin to remove an uploaded image |  
+
+</div></b>
+
+### **AdminController**
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-87ded269-7fff-48d4-d303-6f6d631460eb"><div dir="ltr" style="margin-left:0pt;" align="left">
+Responsibilites | Collaborators
+-- | --
+Confirm the user has the admin role | User
+Get all campsites for browsing from CampsiteController | CampsiteController
+Get all profiles for browsing from UserController | UserController
+Get the log of all notifications | NotificationController
+Get the log of all messages | MessageController
+Remove campsites and profiles | DataBase
+Get all uploaded images and be able to remove them |  
+
+</div></b>
 
 # **Campsites**
-### **SearchActivity**
+
+### **CampsiteSearchActivity**
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-73a98211-7fff-b315-6ae7-e49f27698d29"><div dir="ltr" style="margin-left:0pt;" align="left">
 Responsibilities | Collaborators
 -- | --
@@ -19,9 +106,7 @@ Display a list of Campsites based on the filters selected | CampsiteController
 Allow entrants to select to optimum campsite |  
 Display campsites summaries including name, location, maximum occupancy, and rating |  
 
-# **Campsites**
-
-### **qrActivity**
+### **QRActivity**
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -29,7 +114,7 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 | Gets Campsite information from the scanned QR code | campsiteController |
 | Open the campsite details after scanning the QR code | detailActivity |
 
-### **ownerListActivity**
+### **OwnerListActivity**
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -37,7 +122,7 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 | Allow owners to select a campsite to view its information | detailActivity |
 | Allow owners to register a new campsite | campsiteEditActivity |
 
-### **campsiteEditActivity**
+### **CampsiteEditActivity**
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -49,7 +134,7 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 | Display the generated QR code for the owners campsite | QRCode |
 | Allow owners to save campsite information | |
 
-### **campsiteController**
+### **CampsiteController**
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -62,15 +147,6 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 | Update campsite information in Firebase | |
 | Get a list of campsites based on search filters | |
 | Retrieve campsite information from the generated QR code | |
-
-### **campsiteDB**
-
-| Responsibilities | Collaborators |
-|---|---|
-| Store,gets, and updates information in Firebase | Campsite |
-| Remove campsite information from Firebase when requested by an Admin | adminController |
-| Store and retrieve campsite ratings, and availability | Rating, Availability |
-| | campsiteController |
 
 ### **Campsite**
 
@@ -125,7 +201,7 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 
 # **Notifications/Messages**
 
-### **notificationActivity**
+### **NotificationActivity**
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -135,7 +211,7 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 | Allow campsite owners to view the notification they sent to the user | |
 | Allow user to view their notifications details | |
 
-### **notificationController**
+### **NotificationController**
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -147,15 +223,6 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 | Send the cancellation notification to the entrants | |
 | Retrieve the log of notification for administrators | |
 
-### **notificationDB**
-
-| Responsibilities | Collaborators |
-|---|---|
-| Store and Retrieve notification from the Firebase | Notification |
-| Keep notifications history for administrators to review | adminController |
-| Store notification sent by the campsite owners | notificationController |
-
-
 ### **Notification**
 
 | Responsibilities | Collaborators |
@@ -165,7 +232,7 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 | Keep the date and time the notification was sent | |
 | Keep the user sending notification, if plausible | |
 
-### **messageActivity**
+### **MessageActivity**
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -173,21 +240,13 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 | Display messages about the campsite reservation | Message |
 | Allow user to view their recieved messages | |
 
-### **messageController**
+### **MessageController**
 
 | Responsibilities | Collaborators |
 |---|---|
 | Send messages from campsite owners to entrants | messageDB |
 | Checks that the message is associated with the reservation | Reservation |
 | Retrieve messages from firebase and message history for administrators: | |
-
-### **messageDB**
-
-| Responsibilities | Collaborators |
-|---|---|
-| Store and retrieve messages from Firebase | Message |
-| Retrieve message logs for administrators | adminController |
-| Store the message history between campsite owners and entrants | messageController |
 
 ### **Message**
 
@@ -199,7 +258,7 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 
 # **Lottery**
 
-### **lotteryEditActivity**
+### **LotteryEditActivity**
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -210,7 +269,7 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 | Allow owners to update their lottery information | |
 | Allow owners to set an optional capacity for the waiting list | |
 
-### **lotteryMonitorActivity**
+### **LotteryMonitorActivity**
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -221,7 +280,7 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 | Display the lotteries created by the campsite owner | |
 | Display the number of entrants participating in the lottery | |
 
-### **lotteryController**
+### **LotteryController**
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -236,17 +295,6 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 | Update lottery results in Firebase | |
 | Retrieve lottery information and results | |
 
-### **lotteryDB**
-
-| Responsibilities | Collaborators |
-|---|---|
-| Retrieve information of lottery from FIrebase | Lottery |
-| Update lottery information from Firebase | lotteryContollers |
-| Store lottery participants entrants in waiting llst | waitingListEntry |
-| Store lottery information in Firebase | |
-| Remove entrants from a lottery waiting list | |
-| Retrieve and store lottery results | |
-
 ### **Lottery**
 
 | Responsibilities | Collaborators |
@@ -258,10 +306,26 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 | Helps keeping the selected winners and lottery results | |
 | Keep the booking period for selected winners | |
 
-### **waitingListEntry**
+### **WaitingListEntry**
 
 | Responsibilities | Collaborators |
 |---|---|
 | Helps keeping the information of the entrant who joined the waiting list | User |
 | Keeps the lottery the entrants joined and the date the entrants joined the waiting list | Lottery |
 | Keeps the entrants lottery results and the status of the entrants reservation opportunity | Reservation |
+
+# **DataBase**
+
+### **DataBase**
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-44c44297-7fff-c84b-3b4f-1bb8c21bbad0"><div dir="ltr" style="margin-left:0pt;" align="left">
+Responsibilities | Collaborators
+-- | --
+Create, read, update, delete and find users | User, UserController, AdminController
+Create, read, update and delete campsites, availability and ratings | Campsite, Availability, Rating, CampsiteController
+Create, read, update and delete lotteries; add, update and remove waiting list entries; and store results | Lottery, WaitingListEntry, LotteryController
+Create, read and update reservations | Reservation, ReservationController
+Store and read notifications and messages | Notification, Message, NotificationController, MessageController
+Connect to Firebase Firestore | Firebase
+Support real-time updates |  
+
+</div></b>
