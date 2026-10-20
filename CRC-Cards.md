@@ -90,7 +90,7 @@ Get all profiles for browsing from UserController | UserController
 Get the log of all notifications | NotificationController
 Get the log of all messages | MessageController
 Remove campsites and profiles | DataBase
-Get all uploaded images and be able to remove them |  
+Get all uploaded images and be able to remove them | Image 
 
 </div></b>
 
