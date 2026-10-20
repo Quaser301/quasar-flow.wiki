@@ -110,12 +110,12 @@ Display campsites summaries including name, location, maximum occupancy, and rat
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-1b3306e2-7fff-cc95-d7f6-3c034146c256"><div dir="ltr" style="margin-left:0pt;" align="left">
 Responsibilities | Collaborators
 -- | --
-Display full details of the campsite including description, price, rules, and amenities | Campsite, campsiteController
+Display full details of the campsite including description, price, rules, and amenities | Campsite, CampsiteController
 Display campsite location on map | Location
 Display the campsite images, and ratings | Image
 Display the available dates for the campsite | Availability
 Allow entrant to give rating on the campsite | Rating
-Allow entrant to join the lottery for an active campsite | lotteryController
+Allow entrant to join the lottery for an active campsite | LotteryController
 
 </div></b>
 
@@ -124,23 +124,23 @@ Allow entrant to join the lottery for an active campsite | lotteryController
 | Responsibilities | Collaborators |
 |---|---|
 | Allows entrants to scan the QR code | QRCode |
-| Gets Campsite information from the scanned QR code | campsiteController |
-| Open the campsite details after scanning the QR code | detailActivity |
+| Gets Campsite information from the scanned QR code | CampsiteController |
+| Open the campsite details after scanning the QR code | DetailActivity |
 
 ### **OwnerListActivity**
 
 | Responsibilities | Collaborators |
 |---|---|
-| Displays all the campsites that are registered by the owner | campsiteController |
-| Allow owners to select a campsite to view its information | detailActivity |
-| Allow owners to register a new campsite | campsiteEditActivity |
+| Displays all the campsites that are registered by the owner | CampsiteController |
+| Allow owners to select a campsite to view its information | DetailActivity |
+| Allow owners to register a new campsite | CampsiteEditActivity |
 
 ### **CampsiteEditActivity**
 
 | Responsibilities | Collaborators |
 |---|---|
 | Allow owners to edit campsite information such as name, description, maximum occupany, price, tags, and amenities | Campsite |
-| Allow owners to register a new campsite | campsiteController |
+| Allow owners to register a new campsite | CampsiteController |
 | Allow owners to set availability of a campsite and update it | Availability |
 | Allow owners to set the campsite location | Location |
 | Allow owners to upload campsite images | Image |
@@ -151,7 +151,7 @@ Allow entrant to join the lottery for an active campsite | lotteryController
 
 | Responsibilities | Collaborators |
 |---|---|
-| Get campsite information from firebase | campsiteDB |
+| Get campsite information from firebase | Campsite, DataBase |
 | Get the campsites registered by a specific owner | User |
 | Generate a unique QR code for each campsite | QRCode |
 | Gets the available dates for the campsite | Availability |
@@ -177,7 +177,7 @@ Allow entrant to join the lottery for an active campsite | lotteryController
 | Responsibilities | Collaborators |
 |---|---|
 | Keeps the available dates of the campsite | Campsite |
-| Check if a campsite is available at selected dates | reservationController |
+| Check if a campsite is available at selected dates | ReservationController |
 | Keeps the campsite dates that have already been booked | Reservation |
 
 ### **Rating**
@@ -193,7 +193,7 @@ Allow entrant to join the lottery for an active campsite | lotteryController
 | Responsibilities | Collaborators |
 |---|---|
 | Keep the unique QR code associated with a campsite | Campsite |
-| Provide campsite reference when scanned with the QR code | qrActivity |
+| Provide campsite reference when scanned with the QR code | QRActivity |
 | Keeps the campsite reference associated with the QR code | |
 
 ### **Location**
@@ -201,7 +201,7 @@ Allow entrant to join the lottery for an active campsite | lotteryController
 | Responsibilities | Collaborators |
 |---|---|
 | Keeps the location coordinates of a campsite | Campsite |
-| Provide the campsite location to be displayed on a map | detailActivity |
+| Provide the campsite location to be displayed on a map | DetailActivity |
 
 ### **Image**
 
@@ -218,7 +218,7 @@ Allow entrant to join the lottery for an active campsite | lotteryController
 
 | Responsibilities | Collaborators |
 |---|---|
-| Display notification that are send to the user | notificationController |
+| Display notification that are send to the user | NotificationController |
 | Display notification about winning or losing the lottery | Notification |
 | Display the notification of reservation whether they are cancelled or approved | |
 | Allow campsite owners to view the notification they sent to the user | |
@@ -228,11 +228,11 @@ Allow entrant to join the lottery for an active campsite | lotteryController
 
 | Responsibilities | Collaborators |
 |---|---|
-| Create notification when entrants win or lose the lottery | lotteryController |
-| Send reservation confirmation notification to the entrants | reservationController |
-| Allow owners of the campsite to send notification to the entrants on their lottery waiting list | waitingListEntry |
+| Create notification when entrants win or lose the lottery | LotteryController |
+| Send reservation confirmation notification to the entrants | ReservationController |
+| Allow owners of the campsite to send notification to the entrants on their lottery waiting list | WaitingListEntry |
 | Check whether the user opted out of notification | User |
-| Retrieve the notifications sent and received by the user | notificationDB |
+| Retrieve the notifications sent and received by the user | DataBase |
 | Send the cancellation notification to the entrants | |
 | Retrieve the log of notification for administrators | |
 
@@ -249,7 +249,7 @@ Allow entrant to join the lottery for an active campsite | lotteryController
 
 | Responsibilities | Collaborators |
 |---|---|
-| Allow campsite owners to send messages to the entrants about their campsite reservation | messageController |
+| Allow campsite owners to send messages to the entrants about their campsite reservation | MessageController |
 | Display messages about the campsite reservation | Message |
 | Allow user to view their recieved messages | |
 
@@ -257,7 +257,7 @@ Allow entrant to join the lottery for an active campsite | lotteryController
 
 | Responsibilities | Collaborators |
 |---|---|
-| Send messages from campsite owners to entrants | messageDB |
+| Send messages from campsite owners to entrants | Message, DataBase |
 | Checks that the message is associated with the reservation | Reservation |
 | Retrieve messages from firebase and message history for administrators: | |
 
@@ -275,7 +275,7 @@ Allow entrant to join the lottery for an active campsite | lotteryController
 
 | Responsibilities | Collaborators |
 |---|---|
-| Allow campsite owners to create a lottery for one or more campsites | lotteryController |
+| Allow campsite owners to create a lottery for one or more campsites | LotteryController |
 | Allow owners to set the registration period | Lottery |
 | Allow owners to set the booking period for selected winners | |
 | Allow owners to choose of lottery winners | |
@@ -286,10 +286,10 @@ Allow entrant to join the lottery for an active campsite | lotteryController
 
 | Responsibilities | Collaborators |
 |---|---|
-| Allow owners to monitor the progress of their lottery | lotteryController |
+| Allow owners to monitor the progress of their lottery | LotteryController |
 | Display the selected winners of the lottery | Lottery |
-| Display the entrant who joined the lottery waiting list | waitingListEntry |
-| Display the reservation made by lottery winners | reservationController |
+| Display the entrant who joined the lottery waiting list | WaitingListEntry |
+| Display the reservation made by lottery winners | ReservationController |
 | Display the lotteries created by the campsite owner | |
 | Display the number of entrants participating in the lottery | |
 
@@ -297,10 +297,10 @@ Allow entrant to join the lottery for an active campsite | lotteryController
 
 | Responsibilities | Collaborators |
 |---|---|
-| Create new lotteries for one or multiple campsites | lotteryDB |
+| Create new lotteries for one or multiple campsites | Lottery, DataBase |
 | Check if the lottery registration period is still active | Lottery |
-| Add entrants to a lottery waiting list | waitingListEntry |
-| Send notifications to entrants who won or lost the lottery | notificationController |
+| Add entrants to a lottery waiting list | WaitingListEntry |
+| Send notifications to entrants who won or lost the lottery | NotificationController |
 | Update lottery information Firebase | |
 | Remove entrants from a lottery waiting list | |
 | Check if the waiting list has reached its maximum capacity | |
@@ -313,7 +313,7 @@ Allow entrant to join the lottery for an active campsite | lotteryController
 | Responsibilities | Collaborators |
 |---|---|
 | Keep the information of campsite or campsites included in the lottery | Campsite |
-| Keep the lottery status and the list of entrants participating in the lottery | waitingListEntry |
+| Keep the lottery status and the list of entrants participating in the lottery | WaitingListEntry |
 | Keeps the lottery registration start and end times | |
 | Keep the number of winners to be selected and the optional waiting list capacity | |
 | Helps keeping the selected winners and lottery results | |
