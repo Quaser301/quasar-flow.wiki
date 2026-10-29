@@ -84,7 +84,7 @@ Allow admin to remove an uploaded image |  
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-87ded269-7fff-48d4-d303-6f6d631460eb"><div dir="ltr" style="margin-left:0pt;" align="left">
 Responsibilites | Collaborators
 -- | --
-Confirm the user has the admin role | User
+Ask UserController whether the user has the admin role | UserController
 Get all campsites for browsing from CampsiteController | CampsiteController
 Get all profiles for browsing from UserController | UserController
 Get the log of all notifications | NotificationController
@@ -160,6 +160,7 @@ Allow entrant to join the lottery for an active campsite | LotteryController
 | Update campsite information in Firebase | |
 | Get a list of campsites based on search filters | |
 | Retrieve campsite information from the generated QR code | |
+| Save an entrant’s rating for a campsite | Rating |
 
 ### **Campsite**
 
@@ -300,7 +301,7 @@ Allow entrant to join the lottery for an active campsite | LotteryController
 | Create new lotteries for one or multiple campsites | Lottery, DataBase |
 | Check if the lottery registration period is still active | Lottery |
 | Add entrants to a lottery waiting list | WaitingListEntry |
-| Send notifications to entrants who won or lost the lottery | NotificationController |
+| Pass the winners and losers to NotificationController | NotificationController |
 | Update lottery information Firebase | |
 | Remove entrants from a lottery waiting list | |
 | Check if the waiting list has reached its maximum capacity | |
