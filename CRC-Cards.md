@@ -6,11 +6,13 @@ Responsibilites | Collaborators
 -- | --
 Ask UserController to identify the user by their device ID | UserController
 If the device has no profile, send the user to the profile screen to create one | ProfileActivity
+Ask UserController which roles the user has | UserController
 Display entrant-specific options when user has the entrant role | CampsiteSearchActivity, UserReservationActivity
 Display campsite owner-specific options when user has the owner role | CampsiteOwnerActivity, OwnerReservationActivity
 Display the administrator-specific options when user has the admin role | AdminActivity
 Allow user to open the QR scanner | QRActivity
 Allow user to navigate to their notifications | NotificationActivity
+Allow user to navigate to their messages | MessageActivity
 Allow user to navigate to their profile | ProfileActivity
 
 </div></b>
