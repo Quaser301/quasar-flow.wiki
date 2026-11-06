@@ -86,7 +86,7 @@ Allow admin to remove an uploaded image |  
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-87ded269-7fff-48d4-d303-6f6d631460eb"><div dir="ltr" style="margin-left:0pt;" align="left">
 Responsibilites | Collaborators
 -- | --
-Ask UserController whether the user has the admin role | UserController
+Ask UserController whether the current user is an admin | UserController
 Get all campsites for browsing from CampsiteController | CampsiteController
 Get all profiles for browsing from UserController | UserController
 Get the log of all notifications | NotificationController
